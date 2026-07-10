@@ -1,0 +1,514 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lavish Life — Quality Over Price</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+  :root{
+    --bg:#121014;
+    --bg-alt:#1a171b;
+    --card:#211d22;
+    --cream:#f6f1e7;
+    --cream-dim:#cfc7b8;
+    --gold:#c9a469;
+    --gold-deep:#8a6a3c;
+    --line:rgba(201,164,105,0.25);
+    --radius:2px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif; font-weight:600; letter-spacing:0.01em;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  /* ---------- Header mark ---------- */
+  .brandmark{
+    position:fixed; top:22px; left:24px; z-index:60;
+    display:flex; align-items:center; gap:10px;
+    font-family:'Cormorant Garamond',serif;
+    color:var(--cream);
+    letter-spacing:0.04em;
+  }
+  .brandmark .seal{
+    width:38px; height:38px; border:1px solid var(--gold);
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:15px; color:var(--gold); transform:rotate(0deg);
+  }
+  .brandmark span{font-size:20px;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative; min-height:100svh; width:100%;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    padding:120px 24px 80px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(18,16,20,0.55) 0%, rgba(18,16,20,0.72) 55%, rgba(18,16,20,0.95) 100%),
+      url('https://i.ibb.co/wNRSbvyB/9860d5e17162428a3170001e73d4f703.jpg') center/cover no-repeat;
+    z-index:0;
+  }
+  .hero-inner{position:relative; z-index:1; max-width:720px;}
+  .eyebrow{
+    font-family:'Jost',sans-serif; font-size:12px; letter-spacing:0.35em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:22px; display:inline-block;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:8px 18px;
+  }
+  .hero h1{
+    font-size:clamp(48px, 9vw, 96px);
+    color:var(--cream);
+    line-height:1.02;
+    margin-bottom:18px;
+  }
+  .hero p.tagline{
+    font-size:clamp(15px, 2vw, 19px);
+    color:var(--cream-dim);
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    margin-bottom:44px;
+  }
+  .btn-outline{
+    display:inline-block;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    padding:16px 42px;
+    font-family:'Jost',sans-serif;
+    font-size:13px;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    background:transparent;
+    cursor:pointer;
+    transition:all .35s ease;
+  }
+  .btn-outline:hover{ background:var(--gold); color:var(--bg); }
+
+  /* ---------- Section shell ---------- */
+  section{padding:96px 6vw;}
+  .section-head{text-align:center; max-width:640px; margin:0 auto 56px;}
+  .section-head .eyebrow{margin-bottom:16px;}
+  .section-head h2{font-size:clamp(32px,5vw,52px); color:var(--cream);}
+  .section-head p{color:var(--cream-dim); margin-top:14px; font-size:15px;}
+
+  /* ---------- Carousel ---------- */
+  .carousel-wrap{position:relative;}
+  .carousel{
+    display:flex; gap:26px; overflow-x:auto; scroll-snap-type:x mandatory;
+    padding:10px 4px 26px;
+    scrollbar-width:thin; scrollbar-color:var(--gold-deep) transparent;
+  }
+  .carousel::-webkit-scrollbar{height:6px;}
+  .carousel::-webkit-scrollbar-thumb{background:var(--gold-deep); border-radius:4px;}
+
+  .product-card{
+    flex:0 0 auto;
+    width:280px;
+    scroll-snap-align:start;
+    background:var(--card);
+    border:1px solid var(--line);
+    display:flex; flex-direction:column;
+  }
+  .product-card .img-wrap{
+    width:100%; aspect-ratio:1/1; overflow:hidden; background:#0e0c0f;
+  }
+  .product-card img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
+  .product-card:hover img{transform:scale(1.06);}
+  .product-info{padding:20px 20px 24px; display:flex; flex-direction:column; gap:10px; flex:1;}
+  .product-info h3{font-size:22px; color:var(--cream);}
+  .product-info .price{color:var(--gold); font-family:'Jost',sans-serif; font-size:16px; letter-spacing:0.04em;}
+  .add-btn{
+    margin-top:auto;
+    background:transparent;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    padding:12px 0;
+    font-size:12px; letter-spacing:0.2em; text-transform:uppercase;
+    cursor:pointer; transition:all .3s ease;
+  }
+  .add-btn:hover{background:var(--gold); color:var(--bg);}
+  .add-btn.added{background:var(--gold); color:var(--bg);}
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding:56px 6vw 100px;
+    text-align:center;
+    border-top:1px solid var(--line);
+    color:var(--cream-dim);
+    font-size:13px;
+    letter-spacing:0.05em;
+  }
+  footer .serif{display:block; font-size:26px; color:var(--gold); margin-bottom:10px;}
+
+  /* ---------- Floating buttons ---------- */
+  .fab{
+    position:fixed; bottom:26px; z-index:70;
+    width:58px; height:58px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,0.45);
+    transition:transform .25s ease;
+  }
+  .fab:hover{transform:translateY(-3px);}
+  .fab-cart{ right:24px; background:var(--gold); color:var(--bg); font-size:22px;}
+  .fab-cart .badge{
+    position:absolute; top:-6px; right:-6px;
+    background:var(--bg); color:var(--gold); border:1px solid var(--gold);
+    font-size:11px; width:22px; height:22px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-family:'Jost',sans-serif;
+  }
+  .fab-whatsapp{ left:24px; background:#25D366; color:#fff; font-size:26px;}
+
+  /* ---------- Cart Drawer ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(10,9,11,0.6);
+    z-index:80; opacity:0; pointer-events:none; transition:opacity .3s ease;
+  }
+  .overlay.open{opacity:1; pointer-events:auto;}
+  .drawer{
+    position:fixed; top:0; right:0; height:100%;
+    width:min(420px, 92vw);
+    background:var(--bg-alt);
+    border-left:1px solid var(--line);
+    z-index:90;
+    transform:translateX(100%);
+    transition:transform .4s ease;
+    display:flex; flex-direction:column;
+  }
+  .drawer.open{transform:translateX(0);}
+  .drawer-head{
+    padding:26px 26px 18px; border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .drawer-head h3{font-size:26px; color:var(--cream);}
+  .drawer-close{background:none; border:none; color:var(--cream-dim); font-size:22px; cursor:pointer;}
+  .drawer-body{flex:1; overflow-y:auto; padding:20px 26px;}
+  .cart-item{
+    display:flex; gap:14px; padding:14px 0; border-bottom:1px solid var(--line);
+    align-items:center;
+  }
+  .cart-item img{width:60px; height:60px; object-fit:cover; border:1px solid var(--line);}
+  .cart-item .ci-info{flex:1;}
+  .cart-item .ci-info h4{font-size:16px; font-weight:500; font-family:'Jost',sans-serif; color:var(--cream);}
+  .cart-item .ci-info .p{color:var(--gold); font-size:13px; margin-top:4px;}
+  .qty-controls{display:flex; align-items:center; gap:8px;}
+  .qty-controls button{
+    width:24px; height:24px; border:1px solid var(--line); background:none; color:var(--cream);
+    cursor:pointer; font-size:14px; border-radius:50%;
+  }
+  .empty-msg{color:var(--cream-dim); text-align:center; margin-top:60px; font-size:14px;}
+
+  .drawer-foot{padding:20px 26px 28px; border-top:1px solid var(--line);}
+  .drawer-foot .total-row{display:flex; justify-content:space-between; margin-bottom:16px; font-size:16px;}
+  .drawer-foot .total-row .amt{color:var(--gold); font-family:'Cormorant Garamond',serif; font-size:22px;}
+
+  .field{margin-bottom:12px;}
+  .field label{display:block; font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:var(--cream-dim); margin-bottom:6px;}
+  .field input{
+    width:100%; background:var(--bg); border:1px solid var(--line); color:var(--cream);
+    padding:11px 12px; font-family:'Jost',sans-serif; font-size:14px;
+  }
+  .field input:focus{outline:1px solid var(--gold); border-color:var(--gold);}
+
+  .send-btn{
+    width:100%; background:var(--gold); color:var(--bg); border:none;
+    padding:15px 0; font-size:13px; letter-spacing:0.2em; text-transform:uppercase;
+    cursor:pointer; margin-top:6px; transition:opacity .3s;
+  }
+  .send-btn:disabled{opacity:0.5; cursor:not-allowed;}
+  .status-msg{font-size:13px; margin-top:10px; text-align:center;}
+  .status-msg.ok{color:#8fd19e;}
+  .status-msg.err{color:#e08585;}
+
+  @media (max-width:520px){
+    .brandmark{top:16px; left:16px;}
+    section{padding:72px 5vw;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="brandmark"><span class="seal">LL</span><span>Lavish Life</span></div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Est. for those who notice the difference</span>
+    <h1>Lavish Life</h1>
+    <p class="tagline">Quality over price</p>
+    <button class="btn-outline" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Lavish Life</button>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-head">
+    <span class="eyebrow">The Collection</span>
+    <h2>Curated Pieces</h2>
+    <p>Every item chosen for craft, not for the label.</p>
+  </div>
+  <div class="carousel-wrap">
+    <div class="carousel" id="carousel"></div>
+  </div>
+</section>
+
+<footer>
+  <span class="serif">Lavish Life</span>
+  Quality over price · Reach us at <a href="mailto:lavish27@gmail.com" style="color:var(--gold);">lavish27@gmail.com</a>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<a class="fab fab-whatsapp" href="https://wa.me/9351319625" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.87 9.87 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.14h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.14.82.84-3.06-.2-.31a8.2 8.2 0 0 1-1.26-4.35c0-4.54 3.7-8.24 8.26-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.42 5.82c0 4.55-3.7 8.23-8.25 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.12-.56.12-.17.25-.65.8-.8.97-.15.17-.29.19-.55.06-.25-.12-1.07-.39-2.03-1.24-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.38.11-.51.11-.11.25-.28.37-.43.12-.14.16-.24.25-.4.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.83-.2-.48-.4-.42-.56-.42-.14 0-.31-.02-.47-.02s-.43.06-.66.31c-.23.25-.86.85-.86 2.06s.89 2.39 1.01 2.56c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+</a>
+<div class="fab fab-cart" id="cartFab" onclick="openDrawer()">
+  🛍
+  <span class="badge" id="cartBadge">0</span>
+</div>
+
+<!-- OVERLAY + DRAWER -->
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Your Bag</h3>
+    <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody">
+    <p class="empty-msg">Your bag is empty.</p>
+  </div>
+  <div class="drawer-foot" id="drawerFoot" style="display:none;">
+    <div class="total-row"><span>Total</span><span class="amt" id="cartTotal">₹0</span></div>
+
+    <div class="field">
+      <label for="custName">Full name</label>
+      <input type="text" id="custName" placeholder="Your name" required>
+    </div>
+    <div class="field">
+      <label for="custPhone">Phone number</label>
+      <input type="tel" id="custPhone" placeholder="e.g. 98765 43210" required>
+    </div>
+    <div class="field">
+      <label for="custEmail">Email (optional)</label>
+      <input type="email" id="custEmail" placeholder="you@example.com">
+    </div>
+
+    <button class="send-btn" id="sendBtn" onclick="sendOrder()">Send Order</button>
+    <div class="status-msg" id="statusMsg"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   1. PRODUCT DATA
+   ========================================================= */
+const PRODUCTS = [
+  { id:'p1', name:'Signature Piece I',  price:1499, img:'https://i.ibb.co/xt2vzxRs/Screenshot-20260710-193822.png' },
+  { id:'p2', name:'Signature Piece II', price:1899, img:'https://i.ibb.co/gMZw56n4/Screenshot-20260710-193800.png' },
+  { id:'p3', name:'Signature Piece III',price:2199, img:'https://i.ibb.co/Cs2ZsgwK/Screenshot-20260710-193645.png' }
+];
+
+const carouselEl = document.getElementById('carousel');
+PRODUCTS.forEach(p=>{
+  const card = document.createElement('div');
+  card.className = 'product-card';
+  card.innerHTML = `
+    <div class="img-wrap"><img src="${p.img}" alt="${p.name}"></div>
+    <div class="product-info">
+      <h3>${p.name}</h3>
+      <div class="price">₹${p.price.toLocaleString('en-IN')}</div>
+      <button class="add-btn" data-id="${p.id}">Add to cart</button>
+    </div>`;
+  carouselEl.appendChild(card);
+});
+
+/* =========================================================
+   2. CART STATE
+   ========================================================= */
+let cart = {}; // { id: qty }
+
+function addToCart(id, btn){
+  cart[id] = (cart[id] || 0) + 1;
+  renderCart();
+  if(btn){
+    btn.textContent = 'Added ✓';
+    btn.classList.add('added');
+    setTimeout(()=>{ btn.textContent='Add to cart'; btn.classList.remove('added'); }, 900);
+  }
+}
+
+function changeQty(id, delta){
+  cart[id] = (cart[id]||0) + delta;
+  if(cart[id] <= 0) delete cart[id];
+  renderCart();
+}
+
+carouselEl.addEventListener('click', (e)=>{
+  const btn = e.target.closest('.add-btn');
+  if(!btn) return;
+  addToCart(btn.dataset.id, btn);
+});
+
+function cartCount(){
+  return Object.values(cart).reduce((a,b)=>a+b,0);
+}
+function cartTotalValue(){
+  return Object.entries(cart).reduce((sum,[id,qty])=>{
+    const p = PRODUCTS.find(x=>x.id===id);
+    return sum + (p ? p.price*qty : 0);
+  },0);
+}
+
+function renderCart(){
+  document.getElementById('cartBadge').textContent = cartCount();
+  const body = document.getElementById('drawerBody');
+  const foot = document.getElementById('drawerFoot');
+  const ids = Object.keys(cart);
+
+  if(ids.length === 0){
+    body.innerHTML = '<p class="empty-msg">Your bag is empty.</p>';
+    foot.style.display = 'none';
+    return;
+  }
+
+  foot.style.display = 'block';
+  body.innerHTML = ids.map(id=>{
+    const p = PRODUCTS.find(x=>x.id===id);
+    const qty = cart[id];
+    return `
+      <div class="cart-item">
+        <img src="${p.img}" alt="${p.name}">
+        <div class="ci-info">
+          <h4>${p.name}</h4>
+          <div class="p">₹${p.price.toLocaleString('en-IN')} × ${qty}</div>
+        </div>
+        <div class="qty-controls">
+          <button onclick="changeQty('${id}',-1)">−</button>
+          <span>${qty}</span>
+          <button onclick="changeQty('${id}',1)">+</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  document.getElementById('cartTotal').textContent = '₹' + cartTotalValue().toLocaleString('en-IN');
+}
+
+/* =========================================================
+   3. DRAWER OPEN/CLOSE
+   ========================================================= */
+function openDrawer(){
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function closeDrawer(){
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+/* =========================================================
+   4. EMAILJS — SEND ORDER
+   ---------------------------------------------------------
+   Replace the three placeholders below with your own free
+   EmailJS credentials (emailjs.com):
+     - SERVICE_ID  (e.g. 'service_xxxxxxx')
+     - TEMPLATE_ID (e.g. 'template_xxxxxxx')
+     - PUBLIC_KEY  (found in Account > General)
+
+   Your EmailJS template should include these variables:
+     {{customer_name}}, {{customer_phone}}, {{customer_email}},
+     {{order_items}}, {{order_total}}, {{to_email}}
+   ========================================================= */
+const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';
+const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';
+
+(function(){
+  if (window.emailjs && EMAILJS_PUBLIC_KEY !== 'YOUR_PUBLIC_KEY') {
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+  }
+})();
+
+function sendOrder(){
+  const name  = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const email = document.getElementById('custEmail').value.trim();
+  const statusEl = document.getElementById('statusMsg');
+  const sendBtn = document.getElementById('sendBtn');
+
+  statusEl.textContent = '';
+  statusEl.className = 'status-msg';
+
+  if(cartCount() === 0){
+    statusEl.textContent = 'Your bag is empty.';
+    statusEl.classList.add('err');
+    return;
+  }
+  if(!name || !phone){
+    statusEl.textContent = 'Please enter your name and phone number.';
+    statusEl.classList.add('err');
+    return;
+  }
+
+  const itemsText = Object.entries(cart).map(([id,qty])=>{
+    const p = PRODUCTS.find(x=>x.id===id);
+    return `${p.name} × ${qty} — ₹${(p.price*qty).toLocaleString('en-IN')}`;
+  }).join('\n');
+
+  const templateParams = {
+    customer_name: name,
+    customer_phone: phone,
+    customer_email: email || 'Not provided',
+    order_items: itemsText,
+    order_total: '₹' + cartTotalValue().toLocaleString('en-IN'),
+    to_email: 'lavish27@gmail.com'
+  };
+
+  if(EMAILJS_SERVICE_ID === 'YOUR_SERVICE_ID'){
+    statusEl.textContent = 'Demo mode: add your EmailJS keys in the code to send real emails. Order captured in console.';
+    statusEl.classList.add('err');
+    console.log('Order (EmailJS not configured):', templateParams);
+    return;
+  }
+
+  sendBtn.disabled = true;
+  sendBtn.textContent = 'Sending…';
+
+  emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+    .then(()=>{
+      statusEl.textContent = 'Order sent! We will contact you shortly.';
+      statusEl.classList.add('ok');
+      cart = {};
+      renderCart();
+      document.getElementById('custName').value = '';
+      document.getElementById('custPhone').value = '';
+      document.getElementById('custEmail').value = '';
+    })
+    .catch((err)=>{
+      statusEl.textContent = 'Something went wrong. Please try again or WhatsApp us.';
+      statusEl.classList.add('err');
+      console.error('EmailJS error:', err);
+    })
+    .finally(()=>{
+      sendBtn.disabled = false;
+      sendBtn.textContent = 'Send Order';
+    });
+}
+
+renderCart();
+</script>
+</body>
+</html>
